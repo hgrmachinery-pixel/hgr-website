@@ -390,20 +390,6 @@ body:has(.home-page) .site-footer { position: relative; z-index: 1; background: 
 .inspection-hero__summary { max-width: 430px; margin: 14px 0 0; color: var(--hgr-muted); line-height: 1.65; }
 .inspection-hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .inspection-hero__fineprint { margin: 16px 0 0; color: var(--hgr-muted); font-size: 12px; }
-.inspection-progress { margin: 0 0 76px; padding: 24px 26px; border: 1px solid var(--hgr-border); background: #fbfbfa; }
-.inspection-progress__heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
-.inspection-progress__heading .eyebrow { margin: 0 0 6px; font-size: 10px; }
-.inspection-progress__heading h2 { margin: 0; font-size: 21px; font-weight: 600; }
-.inspection-progress__heading > p { margin: 0; color: var(--hgr-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-.inspection-progress ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
-.inspection-progress li { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border: 1px solid var(--hgr-border); background: #fff; }
-.inspection-progress__link { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; font-size: 12px; text-decoration: none; }
-.inspection-progress__link span:last-child { color: var(--hgr-muted); }
-.inspection-progress__link:hover span:first-child { text-decoration: underline; }
-.inspection-progress__toggle { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border: 0; border-left: 1px solid var(--hgr-border); color: #3c3c3c; background: #fafafa; font: inherit; font-size: 11px; cursor: pointer; }
-.inspection-progress__toggle[aria-pressed="true"] { color: #205c34; background: #e8f4ec; }
-.inspection-progress__mark { width: 20px; height: 20px; display: grid; place-items: center; border: 1px solid #999; border-radius: 50%; color: #205c34; font-size: 12px; font-weight: 700; }
-.inspection-progress__note { margin: 14px 0 0; color: var(--hgr-muted); font-size: 12px; }
 .machine-overview, .machine-gallery, .machine-passport, .machine-video, .machine-supporting-documents, .arrange-inspection, .related-machines { margin: 0 0 82px; scroll-margin-top: 24px; }
 .machine-overview { max-width: 850px; padding-bottom: 32px; border-bottom: 1px solid var(--hgr-border); }
 .machine-overview .eyebrow, .machine-supporting-documents > .eyebrow, .machine-video > .eyebrow { margin: 0 0 8px; font-size: 11px; }
@@ -528,12 +514,6 @@ body:has(.home-page) .site-footer { position: relative; z-index: 1; background: 
   .inspection-hero__price { font-size: 22px; }
   .inspection-hero__actions { flex-direction: column; align-items: stretch; }
   .inspection-hero__actions .button { width: 100%; }
-  .inspection-progress { margin-bottom: 54px; padding: 18px 16px; }
-  .inspection-progress__heading { align-items: flex-start; }
-  .inspection-progress__heading h2 { font-size: 19px; }
-  .inspection-progress ol { gap: 6px; margin-top: 14px; }
-  .inspection-progress ol { grid-template-columns: 1fr; gap: 6px; }
-  .inspection-progress__link { min-height: 44px; padding-inline: 9px; font-size: 12px; }
   .machine-overview, .machine-gallery, .machine-passport, .machine-video, .machine-supporting-documents, .arrange-inspection, .related-machines { margin-bottom: 58px; }
   .machine-gallery__header, .machine-passport__header, .inspection-section-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
   .machine-gallery__index { flex-wrap: nowrap; overflow-x: auto; margin-block: 18px 24px; padding-bottom: 6px; }

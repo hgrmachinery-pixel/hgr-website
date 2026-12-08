@@ -6,7 +6,6 @@ import { MachineVideo } from "../../../../components/site/MachineVideo";
 import { MachineOverview } from "../../../../components/site/MachineOverview";
 import { MachineDetails } from "../../../../components/site/MachineDetails";
 import { MachineSupportingDocuments } from "../../../../components/site/MachineSupportingDocuments";
-import { InspectionProgress } from "../../../../components/site/InspectionProgress";
 import { RelatedMachines } from "../../../../components/site/RelatedMachines";
 import { buildInspectionImageGroups, buildPassportGroups } from "../../../../lib/machines/inspection";
 import { getPublicMachineForSlug, getPublicMachines } from "../../../../lib/machines/publicQueries";
@@ -44,15 +43,6 @@ export default async function MachineDetailPage({ params }: { params: Promise<{ 
   const contact = await getPublicContact();
   const origin = getPublicOrigin();
   const canonicalURL = origin ? new URL(publicMachinePath(machine.slug), origin).toString() : undefined;
-  const inspectionAreas = [
-    { id: "machine-overview", label: "Overview" },
-    ...(imageGroups.length ? imageGroups.map((group) => ({ id: `photo-${group.id}`, label: group.title })) : [{ id: "machine-photos", label: "Photos" }]),
-    { id: "machine-details", label: "Machine Details" },
-    { id: "machine-video", label: "Video walkthrough" },
-    { id: "supporting-documents", label: "Documents" },
-    { id: "arrange-inspection", label: "Contact HGR" },
-    { id: "related-machines", label: "Related machines" },
-  ];
   const isAvailable = machine.stockStatus === "available";
   const viewingMessage = canonicalURL ? `Hello HGR, I would like to enquire about ${machine.reference} — ${machine.brand ?? ""} ${machine.model ?? ""}${machine.year ? ` ${machine.year}` : ""}: ${canonicalURL}`.replace(/\s+/g, " ").trim() : undefined;
 
@@ -78,7 +68,6 @@ export default async function MachineDetailPage({ params }: { params: Promise<{ 
         <div className="machine-trust-badges" aria-label="HGR service commitments"><span>✓ Direct contact with HGR</span><span>✓ Klang yard viewing by appointment</span><span>✓ Machine specific enquiry</span></div>
       </div>
     </header>
-    <InspectionProgress areas={inspectionAreas} />
     <MachineGallery groups={imageGroups} />
     {machine.videoUrl && <MachineVideo src={machine.videoUrl} title={title} />}
     <section className="machine-financing" aria-labelledby="machine-financing-title"><div><p className="eyebrow">Flexible purchase options</p><h2 id="machine-financing-title">Financing available</h2><p>Ask HGR whether financing options are available for this machine. Terms and eligibility are confirmed individually.</p></div><a href="#arrange-inspection">Enquire about financing <span aria-hidden="true">↗</span></a></section>
