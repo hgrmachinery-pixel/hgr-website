@@ -98,7 +98,7 @@ export default buildConfig({
   collections: [...(useFoundationSmokeFixture ? [FoundationFixture] : []), Roles, Users, Machines, MachineMedia, InventoryMedia, SpareParts, Lubricants, MachineDocuments, AssetAuditEvents, Pages],
   globals: [SiteContact],
   email: noDeliveryEmailAdapter,
-  admin: { user: "users" },
+  admin: { user: "users", components: { afterLogin: ["@/components/payload/LoginPasswordVisibility#LoginPasswordVisibility"] } },
   secret,
   sharp,
   db: postgresAdapter({
