@@ -470,7 +470,12 @@ body:has(.home-page) .site-footer { position: relative; z-index: 1; background: 
 .machine-trust-badges span::first-letter { color: #247444; }
 .machine-gallery--hero { margin-top: 0; }
 .machine-gallery__hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 104px; gap: 12px; }
-.machine-gallery__active { position: relative; min-width: 0; height: clamp(320px, 54vw, 600px); overflow: hidden; padding: 0; border: 0; background: #f2f1ef; cursor: zoom-in; }
+.machine-gallery__image-frame { position: relative; min-width: 0; }
+.machine-gallery__active { position: relative; width: 100%; min-width: 0; height: clamp(320px, 54vw, 600px); overflow: hidden; padding: 0; border: 0; background: #f2f1ef; cursor: zoom-in; }
+.machine-gallery__arrow { position: absolute; z-index: 1; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; padding: 0; border: 1px solid #767676; border-radius: 50%; background: #fff; color: var(--hgr-ink); font: inherit; font-size: 30px; line-height: 1; cursor: pointer; }
+.machine-gallery__arrow--previous { left: 12px; }
+.machine-gallery__arrow--next { right: 12px; }
+.machine-gallery__arrow:disabled { opacity: .5; cursor: not-allowed; }
 .machine-gallery__active--zoomed { cursor: zoom-out; }
 .machine-gallery__active img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .22s ease; }
 .machine-gallery__active--zoomed img { transform: scale(1.6); }
@@ -539,7 +544,7 @@ body:has(.home-page) .site-footer { position: relative; z-index: 1; background: 
   .machine-trust-badges { display: grid; gap: 9px; font-size: 11px; }
   .machine-gallery__hero-grid { grid-template-columns: minmax(0, 1fr); }
   .machine-gallery__active { height: 64vw; min-height: 240px; max-height: 420px; }
-  .machine-gallery__thumbs { flex-direction: row; max-height: none; overflow-x: auto; overflow-y: hidden; padding-bottom: 4px; }
+  .machine-gallery__thumbs { flex-direction: row; max-height: none; overflow-x: auto; flex-wrap: nowrap; overflow-y: hidden; padding-bottom: 4px; }
   .machine-gallery__thumbs button { flex: 0 0 76px; height: 58px; }
   .machine-gallery--hero .machine-gallery__index { flex-wrap: nowrap; overflow-x: auto; }
   .machine-gallery--hero .machine-gallery__index button { flex: 0 0 auto; }
