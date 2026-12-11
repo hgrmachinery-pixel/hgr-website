@@ -11,7 +11,7 @@ export function MachineCard({ machine, image }: { machine: PublicMachine; image?
     <article className="machine-card">
       <Link className="machine-card__link" href={publicMachinePath(machine.slug)}>
         <div className="machine-card__image" aria-label={image ? undefined : "Machine photo unavailable"}>
-          {image ? <img src={image.cardUrl ?? image.url} srcSet={publicImageSrcSet(image)} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" alt={image.altText ?? ""} loading="lazy" /> : <span>Photo unavailable</span>}
+          {image ? <img src={image.cardUrl ?? image.url} srcSet={publicImageSrcSet(image)} sizes="(max-width: 900px) 50vw, 33vw" alt={image.altText ?? ""} loading="lazy" /> : <span>Photo unavailable</span>}
         </div>
         <div className="machine-card__content">
           <p className={`machine-status machine-status--${machine.stockStatus}`}>{statusLabels[machine.stockStatus]}</p>
