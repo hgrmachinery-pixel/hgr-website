@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { InventoryFilters } from "../../../components/site/InventoryFilters";
 import { MachineCard } from "../../../components/site/MachineCard";
+import { MachineCardGrid } from "../../../components/site/MachineCardGrid";
 import { filterPublicMachines, inventoryBrandOptions, normalizeInventoryFilters, paginateMachines } from "../../../lib/machines/publicInventory";
 import { getPublicMachines } from "../../../lib/machines/publicQueries";
 import { buildInventoryMetadata, getIndexingPolicy, getPublicOrigin } from "../../../lib/siteMetadata";
@@ -33,7 +34,7 @@ export default async function UsedExcavatorsPage({ searchParams }: { searchParam
     <InventoryFilters brands={inventoryBrandOptions(inventory.machines)} query={filters.query} brand={filters.brand} status={filters.status} />
     {inventory.unavailable ? <section className="empty-state" role="status"><h2>We couldn&apos;t load the excavator list. Please try again. If the problem continues, send HGR an enquiry.</h2><Link className="button button--quiet" href="/contact">Send an enquiry</Link></section> : inventory.machines.length === 0 ? <section className="empty-state"><h2>No excavators are listed right now.</h2><p>Check back soon, or send HGR an enquiry to ask about available stock.</p><Link className="button button--quiet" href="/contact">Send an enquiry</Link></section> : page.items.length === 0 ? <section className="empty-state"><h2>No matching excavators</h2><p>Try changing your search or clearing the filters.</p><Link className="button button--quiet" href="/used-excavators">Clear filters</Link></section> : <>
       <p aria-live="polite">{filtered.length} {filtered.length === 1 ? "machine" : "machines"} found</p>
-      <div className="machine-grid" id="available">{page.items.map((machine) => <MachineCard key={machine.hgrId} machine={machine} image={machine.featuredImage} />)}</div>
+      <MachineCardGrid id="available">{page.items.map((machine) => <MachineCard key={machine.hgrId} machine={machine} image={machine.featuredImage} />)}</MachineCardGrid>
       {page.totalPages > 1 && <nav className="pagination" aria-label="Inventory pages">
         {page.page > 1 && <Link href={listingURL({ ...params, page: String(page.page - 1) })} rel="prev">Previous</Link>}
         {Array.from({ length: page.totalPages }, (_, index) => index + 1).map((number) => number === page.page ? <span key={number} aria-current="page">{number}</span> : <Link key={number} href={listingURL({ ...params, page: String(number) })}>{number}</Link>)}

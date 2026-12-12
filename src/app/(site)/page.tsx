@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MachineCard } from "../../components/site/MachineCard";
+import { MachineCardGrid } from "../../components/site/MachineCardGrid";
 import { TrackedContactLink } from "../../components/site/TrackedContactLink";
 import { getAvailableHomepageMachines, publicImageSrcSet } from "../../lib/machines/publicInventory";
 import { getPublicMachines } from "../../lib/machines/publicQueries";
@@ -69,7 +70,7 @@ export default async function HomePage() {
           <div><p className="eyebrow">Current selection</p><h2 id="available-title">Available Equipment</h2><p>Machines HGR currently lists as available.</p></div>
           <Link className="text-link" href="/used-excavators">View All Used Machines <span aria-hidden="true">↗</span></Link>
         </div>
-        {inventory.unavailable ? <section className="empty-state" role="status"><h3>We couldn’t load the machine list. Please try again.</h3><p>If the problem continues, contact HGR directly.</p><Link className="button button--quiet" href="/contact">Send an enquiry</Link></section> : available.length > 0 ? <div className="machine-grid home-machine-grid">{available.map((machine) => <MachineCard key={machine.hgrId} machine={machine} image={machine.featuredImage} />)}</div> : <section className="empty-state"><h3>No machines are listed as available right now.</h3><p>Contact HGR to ask about current stock.</p><Link className="button button--quiet" href="/contact">Contact HGR</Link></section>}
+        {inventory.unavailable ? <section className="empty-state" role="status"><h3>We couldn’t load the machine list. Please try again.</h3><p>If the problem continues, contact HGR directly.</p><Link className="button button--quiet" href="/contact">Send an enquiry</Link></section> : available.length > 0 ? <MachineCardGrid className="home-machine-grid">{available.map((machine) => <MachineCard key={machine.hgrId} machine={machine} image={machine.featuredImage} />)}</MachineCardGrid> : <section className="empty-state"><h3>No machines are listed as available right now.</h3><p>Contact HGR to ask about current stock.</p><Link className="button button--quiet" href="/contact">Contact HGR</Link></section>}
         {available.length > 0 && <div className="home-inventory__bottom"><span>Availability can change. Contact HGR to confirm current details.</span><Link href="/used-excavators">Browse all used machines <span aria-hidden="true">→</span></Link></div>}
       </section>
 

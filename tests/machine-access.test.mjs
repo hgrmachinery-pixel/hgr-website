@@ -354,7 +354,7 @@ test("phase 2 config registers protected users, recovery stub, preview secret, a
     readFile(new URL("../.env.example", import.meta.url), "utf8"),
   ]);
   assert.match(config, /Users/);
-  assert.match(config, /admin: \{ user: "users" \}/);
+  assert.match(config, /admin: \{ user: "users"(?:,|\s*\})/);
   assert.match(config, /noDeliveryEmailAdapter/);
   assert.match(config, /editor: lexicalEditor/);
   assert.match(route, /overrideAccess: false/);
